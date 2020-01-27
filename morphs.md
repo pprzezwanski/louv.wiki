@@ -1,14 +1,14 @@
-For common morph options and morph configuring refer [here].(https://github.com/pprzezwanski/louv/wiki/configuring-morph)
+For common morph options and morph configuring refer [here](https://github.com/pprzezwanski/louv/wiki/configuring-morph)
 
 ## Table of contents:
-* [Transform](#Transform)
-* [Fragmentize](#Fragmentize)
-* [Cylinderize](#Cylinderize)
-* [Offscreen](#Offscreen)
+* [transform](#transform)
+* [fragmentize](#fragmentize)
+* [cylinderize](#cylinderize)
+* [offscreen](#offscreen)
 
 ***
 
-## Transform.
+## transform.
 Transform set css transform.
 Target: unspecified (has to be specified in morph configuration..
 Property: 'transform'.
@@ -49,7 +49,7 @@ Property: 'transform'.
 
 ***
 
-## Fragmentize.
+## fragmentize.
 Fragmentize has ability to scale pictures molecules and make a gap between them.
 Target: 'molecule'.
 Property: 'transform'.
@@ -80,7 +80,7 @@ Property: 'transform'.
 
 ***
 
-## Cylinderize.
+## cylinderize.
 Has ability to make 3d cylinder like shape from a picture (or a wave with sType option)
 Target: 'molecule'.
 Property: 'transform'.
@@ -101,7 +101,7 @@ Property: 'transform'.
 
 ***
 
-## Offscreen.
+## offscreen.
 Moves the target to beyond the window in specified angle.
 Target: unspecified (has to be specified in morph configuration.
 Property: 'transform'.
