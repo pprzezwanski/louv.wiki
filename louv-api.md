@@ -1,4 +1,4 @@
-## picture presentation methods with the same optional arguments:
+### 1. Presentational methods with the same optional arguments:
 
 There three methods that present picture: 'presentPicture', 'loop', 'next'. They all accept the same optional arguments that are interpreted in the same way. [See explanation](https://github.com/pprzezwanski/louv/wiki/picture-presentation-api-optional-arguments)
 
@@ -8,7 +8,7 @@ There three methods that present picture: 'presentPicture', 'loop', 'next'. They
 **next** | Hide current picture and shows next one (or if { upstream: true } shows previous picture. Returns a promise that resolves when next picture is fully presented (phase 'present' from scenario is completed |
 **loop** | Loop pictures by applying intelligently presentPicture and next methods. Returns a promise that resolves when first picture in a loop is fully presented (phase 'present' from scenario is completed |
 
-## other methods:
+### 2. other methods:
 
 **Method** | **Description** |
 --- | --- |
@@ -22,3 +22,13 @@ There three methods that present picture: 'presentPicture', 'loop', 'next'. They
 **activate** | remove class with { display: none } from gallery element. Chainable (returns this) |
 **flatten** | make gallery occupy only one browsers layer and shrink as kind of soft deactivation that does not produce big recalculate style durations (too understand how please look into louv.scss file). Chainable (returns this). Argument: `type: boolean`, default: `true` - if false picture will not shrink. |
 **unflatten** | make gallery fully activated and its every morph occupy one browsers layer. Chainable (returns this) |
+
+### 3. Promises:
+
+**Promise** | **Description** |
+--- | --- |
+**this.promiseTo.beReady** | resolves when init method has done its work and gallery is ready to present first picture |
+**this.promiseTo.finishAnimation** | if during animation Louv sets a promise that resolves when animation is finished. So if we don't want to interupt the morph animation we can await it with this promise. But remember that promise is set only when animation starts|
+**this.promiseTo.finishLoading** | if louv is loading it sets a promise that will resolve when loading is finished |
+** this.promiseTo.loadAllPictures | resolves when all pictures are loaded
+** this.picturesPromises | an array of all pictures promises. Available after as soon as promiseTo.beReady is resolved  
