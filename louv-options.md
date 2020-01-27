@@ -16,7 +16,7 @@ Louv configuration object has several options.
 
 ### type
 * type: string
-* default: 'image'
+* default: 'image' (other possible value: 'text')
 * specifies what type of pictures should Louv instance produce.
 
 ### scenarios
@@ -24,9 +24,19 @@ Louv configuration object has several options.
 * default: [initialScenario]
 * array of scenarios that will be applied one after another unless some source for the picture has specified data-scenario-someId.
 
+### initialWidth
+* type: number
+* default: null
+* specifies initial width of Louv instance container (the one with the selector specified in this config) if we laready know it. This helps reduce overall project loading time by making one reflow less.
+
+### initialHeight
+* type: number
+* default: null
+* specifies initial height of Louv instance container (the one with the selector specified in this config) if we already know it. This helps reduce overall project loading time by making one reflow less.
+ 
 ### preloadAllPictures
 * type: boolean
-* default: true
+* default: false
 * specifies if Louv instance should preload src for all pictures. If not it will load only one and resolve its promiseTo.beReady promise
 
 ### preloadPictureCss
@@ -34,10 +44,15 @@ Louv configuration object has several options.
 * default: true
 * specifies if Louv instance should preload css for all morphs before start playing scenario of current picture. If not only first morph's css is loaded and as soon as first morph is completed next morph is calculated and loaded.
 
-### preloadAllCss
+### preloadAll
 * type: boolean
-* default: true
-* specifies if Louv instance should preload all pictures and all morphs css css before resolving its promiseTo.beReady promise
+* default: false
+* specifies if Louv instance should preload all pictures and all morphs css before resolving its promiseTo.beReady promise
+
+### debug
+* type: boolean
+* default: false
+* if true Louv will log into console main activities of this instance
 
 ### globalWaitAfterPresent
 * type: number
@@ -58,6 +73,11 @@ Louv configuration object has several options.
 * type: boolean
 * default: false
 * Specifies if the direction of loup should be upstream that means that loop always chooses previous picture.
+
+### recalculateOnWindowChange
+* type: boolean
+* default: true
+* specifies in this Louv instance should listen to window change and recalculate everything when it happens 
 
 ### width
 * type: number
