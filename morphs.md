@@ -1,4 +1,4 @@
-For common morph options and morph configuring refer [here](https://github.com/pprzezwanski/louv/wiki/configuring-morph)
+For common morph options, special morphs and general morph configuring refer [configuring morph](https://github.com/pprzezwanski/louv/wiki/configuring-morph)
 
 ## Table of contents:
 * [transform](#transform)
