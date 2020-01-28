@@ -26,11 +26,14 @@
 
 #### onebyone
 * type: object
-* default: {
+* default: 
+```
+{
  interval: 50,
- step: 'molecule', // 'line'
- startFrom: 'first', // or last
+ step: 'molecule', // or 'line'
+ startFrom: 'first', // or 'last'
  delay: false, // or true
  duration: false, // or true
 }
+```
 * specifies if molecules should be delayed (and/or be gradually longer) one by one ( one by one molecule or line of molecules) with specified interval. Object supplied as onebyone option will extend default config so as its minimal configuration to see some effect we should write for example { delay: true }
