@@ -1,6 +1,10 @@
-For common morph options, special morphs and general morph configuring refer [configuring morph](https://github.com/pprzezwanski/louv/wiki/configuring-morph)
+[morph common options](https://github.com/pprzezwanski/louv/wiki/morph-common-options)
 
 ## Table of contents:
+* special morphs:
+  * [restructure](#restructure)
+  * [fadein gallery](#fadein-gallery)
+  * [fadeout gallery](#fadeout-gallery)
 * [transform](#transform)
 * [fragmentize](#fragmentize)
 * [cylinderize](#cylinderize)
@@ -8,7 +12,29 @@ For common morph options, special morphs and general morph configuring refer [co
 
 ***
 
-## transform.
+## restructure 
+
+Restructure clears previous morphs related to specified target and specified property. This applies useful optimization technic for browsers animations called FLIP (first-last-invert-play) which uses that fact that browser performs better when coming back to 'transform: none' than to applying a transform. Thats why restructure is probably best morph to perform important animations. 
+
+Restructure has to be preceded by another morph to make some effect. Lets assume we used `fragmentize` morph which has by default target 'molecule' and property 'transform' and then we use `restructure(1000, { target: 'molecule', property: 'transform' }` - it will cause removal of fragmentize class from picture (because it has the same target and property) but also will update transitions on the target (in this case 'molecules) to include 'transform 1000ms'. If you see `restructure(500)` it means it uses default values of target: 'molecule', property: 'transform'.
+
+***
+
+## fadein-gallery
+
+A must have in morphs chain in 'present' phase of scenario since by default each picture is initially hidden.
+It is by default parallel and accepts only one argument - duration.
+
+*** 
+
+## fadeout-gallery
+
+Probably should be always included in morphs chain in 'hide' phase of scenario.
+It is by default parallel and accepts only one argument - duration.
+
+***
+
+## transform
 Transform set css transform.
 Target: unspecified (has to be specified in morph configuration..
 Property: 'transform'.
@@ -49,7 +75,7 @@ Property: 'transform'.
 
 ***
 
-## fragmentize.
+## fragmentize
 Fragmentize has ability to scale pictures molecules and make a gap between them.
 Target: 'molecule'.
 Property: 'transform'.
@@ -80,7 +106,7 @@ Property: 'transform'.
 
 ***
 
-## cylinderize.
+## cylinderize
 Has ability to make 3d cylinder like shape from a picture (or a wave with sType option)
 Target: 'molecule'.
 Property: 'transform'.
@@ -101,7 +127,7 @@ Property: 'transform'.
 
 ***
 
-## offscreen.
+## offscreen
 Moves the target to beyond the window in specified angle.
 Target: unspecified (has to be specified in morph configuration.
 Property: 'transform'.
