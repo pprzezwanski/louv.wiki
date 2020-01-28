@@ -19,6 +19,11 @@
 * default: 'transform'
 * specifies which css property will be modified and transition by this morph. Most of morphs have this parameter strictly specified but for restructure this parameter is crucial
 
+#### timingFunction
+* type: string
+* default: 'ease'
+* specifies transition-timing-function for transitioned (animated) property
+
 #### onebyone
 * type: object
 * default: {
