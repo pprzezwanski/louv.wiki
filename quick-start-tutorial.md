@@ -38,7 +38,9 @@ louvInstance.init();
 
 In this case Louv will use its default config with 'dissolution' scenario and init method will automatically launch 'loop' method which will endlessly loop all pictures.
 
-From here you may also want to jump directly to [Louv gallery api](https://github.com/pprzezwanski/louv/wiki/louv-api) to learn how manually present and hide louv pictures and few more useful methods.
+From here you may also want to jump directly to
+* [Louv gallery api](https://github.com/pprzezwanski/louv/wiki/louv-api) to learn how manually present and hide louv pictures and few more useful methods.
+* [Louv gallery options](https://github.com/pprzezwanski/louv/wiki/louv-options)
 
 ## **3.** Choose another scenario
 
@@ -103,15 +105,19 @@ Now just include our customScenario:
 
 ## **5.** Configuring morph
 
-Morph is created by morphFactory so every morph is standardized. Its first argument is duration and second argument is optional config object with options you really should know. There are several options common for all morphs like: parallel, delay, onebyone, timingFunction, target, property. Each morph has laso its own options that are read from morph configuration object. 
+Morph is created by morphFactory so every morph is standardized. Its first argument is duration that defaults to 0 and second argument is optional config object. There are several options common for all morphs like: parallel, delay, onebyone, timingFunction, target, property. Each morph has laso its own options that are read from morph configuration object. 
 
-#### To easily build scenarios and configure morphs you should definitely spend few minutes to read [full (but short!) specification of morph api](https://github.com/pprzezwanski/louv/wiki/configuring-morph).
+For morph options please refer to (must reads):
+* [morphs common options](https://github.com/pprzezwanski/louv/wiki/morph-common-options)
+* [list of morphs with their specific options](https://github.com/pprzezwanski/louv/wiki/list-of-morphs)
 
-Configured morph is nothing more than css class even if it involves complex molecules css transformations. More precisely - configured morph is an object with 'duration' property and 'action' method that applies morph's className to the picture.
+Configured morph is nothing more than css class even if it involves complex molecules css transformations. More precisely - configured morph is an object with 'duration' property and 'action' method that takes louv's picture as an argument and applies morph's className to the picture. This 'action' method return a promise that is resolves when morph's transition is finished.
 
-Single morph has only one main property that is included in transitions (animation). However additional css can be applied. Refer to morphFactory manual.o
+import cylinderize from 'louv/lib/morphs/cylinderize'
 
-There is one special morph: 'restructure' which clears previous morphs related to specified target ('picture', 'molecule' or 'atom') and specified property. This applies useful optimization technic for browsers animation called FLIP (first-last-invert-play). [More in morph api]().
+In above example cylinderize is a morph. It has to be executed with or without arguments to produce a configured morph object with duration property and action method. If used as standalone module action method will need one argument - LouvPicture instance.
+
+Single morph has only one main property that is included in transitions (animation). However additional css can be applied.
 
 ## **6.** Louv's gallery api
 
@@ -119,8 +125,8 @@ Finally its time to for Louv class api. There are few very useful methods that s
 
 ## **7.** Worth nothing:
 
-1. You can use as many instances of Louv as you wish and not worry about any collisions.
-2. Louv will recalculate everything wisely on window change. However if you use many instances. There will be a problem and some of them are hidden when window change happens. In this case Louv instance should be paused with method pause() and later continued with method continue(). This cross instances issue will be solved in the future in more convenient way.
+* Louv uses frame-q - a task scheduler. To take full benefit of louv's optimizations your project should also redirect tasks to frame-q. 
+* Louv will recalculate everything wisely on window change. However if you use many instances. There will be a problem and some of them are hidden when window change happens. In this case Louv instance should be paused with method pause() and later continued with method continue(). This cross instances issue will be solved in the future in more convenient way.
 
 
 
