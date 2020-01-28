@@ -6,4 +6,5 @@
 * [Named imports from 'louv'](https://github.com/pprzezwanski/louv/wiki/named-imports-from-louv)
 * [Default imports from lib subfolder](https://github.com/pprzezwanski/louv/wiki/default-imports-from-lib)
 * [Configuring morph](https://github.com/pprzezwanski/louv/wiki/configuring-morph)
+* [List of morphs](https://github.com/pprzezwanski/louv/wiki/list-of-morphs)
 * [Molecule data](https://github.com/pprzezwanski/louv/wiki/molecule-data)
