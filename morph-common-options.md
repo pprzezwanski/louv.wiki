@@ -17,7 +17,7 @@
 #### property
 * type: string 
 * default: 'transform'
-* specifies which css property will be modified and transition by this morph. Most of morphs have this parameter strictly specified but for some of them like restructure, transform, offscreen or filterize this parameter is crucial
+* specifies which css property will be modified and transition by this morph. Most of morphs have this parameter strictly specified but for restructure this parameter is crucial
 
 #### onebyone
 * type: object
