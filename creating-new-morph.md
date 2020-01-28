@@ -14,7 +14,12 @@ Morph config options:
 ### propertyValue
 * type: function 
 * default: undefined
-* specifies how morph's property will be changed. If propertyValue return value is a string it will be applied to the target. If propertyValue returns a function it will be iterated thru all molecules and calculated css
+* specifies how morph's property will be changed. Its input object can be destructured like this: 
+{
+  morphName, options, config, picture, gallery
+}
+
+If propertyValue returns a string it will be treated as common value for all molecules. If propertyValue returns a function it has to have single argument - molecule object. This function will be iterated with all molecules and calculated css. During this iteration we can read [data from molecule objects](https://github.com/pprzezwanski/louv/wiki/molecule-data). 
 
 ### additionalCss
 * type: function
